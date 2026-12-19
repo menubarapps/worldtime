@@ -6,6 +6,10 @@ A free macOS menu bar app that shows up to three time zones right in your menu b
 🇺🇸 07:44   ET 10:44   UTC 15:44
 ```
 
+## Download
+
+**[Download the latest version](https://github.com/menubarapps/worldtime/releases/latest)**: download the `WorldTime` zip, unzip it and move World Time to your Applications folder. It's signed and notarized by Apple, needs macOS 14 or later, and updates itself.
+
 ## Features
 
 - **Up to three clocks** in the menu bar, each its own item you can ⌘-drag into place.
