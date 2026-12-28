@@ -2,9 +2,9 @@
 
 A free macOS menu bar app that shows up to three time zones right in your menu bar.
 
-```
-🇺🇸 07:44   ET 10:44   UTC 15:44
-```
+<p align="center">
+  <img src="docs/screenshot.jpg" width="471" alt="World Time in the menu bar, with its dropdown open showing Bratislava, Berlin, New York and Singapore and the time travel slider">
+</p>
 
 ## Download
 

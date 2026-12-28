@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Time Changelog: What's New in Each Release</title>
+<meta name="description" content="Every World Time release, newest first: new features, improvements and fixes for the free time zone clocks in your Mac's menu bar. Download it free.">
+<link rel="canonical" href="https://menubarapps.app/worldtime/changelog.html">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#2a5bd7">
+<meta name="author" content="World Time">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="favicon-16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:site_name" content="World Time">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://menubarapps.app/worldtime/changelog.html">
+<meta property="og:title" content="World Time Changelog: What's New in Each Release">
+<meta property="og:description" content="Every World Time release, newest first: new features, improvements and fixes for the free time zone clocks in your Mac's menu bar. Download it free.">
+<meta property="og:image" content="https://menubarapps.app/worldtime/og-image.png">
+<meta property="og:image:secure_url" content="https://menubarapps.app/worldtime/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="World Time, time zone clocks for the macOS menu bar">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="World Time Changelog: What's New in Each Release">
+<meta name="twitter:description" content="Every World Time release, newest first: new features, improvements and fixes for the free time zone clocks in your Mac's menu bar. Download it free.">
+<meta name="twitter:image" content="https://menubarapps.app/worldtime/og-image.png">
+<meta name="twitter:image:alt" content="World Time, time zone clocks for the macOS menu bar">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebPage", "name": "World Time Changelog: What's New in Each Release", "url": "https://menubarapps.app/worldtime/changelog.html", "description": "Every World Time release, newest first: new features, improvements and fixes for the free time zone clocks in your Mac's menu bar. Download it free."}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Menu Bar Apps", "item": "https://menubarapps.app/"}, {"@type": "ListItem", "position": 2, "name": "World Time", "item": "https://menubarapps.app/worldtime/"}, {"@type": "ListItem", "position": 3, "name": "Changelog", "item": "https://menubarapps.app/worldtime/changelog.html"}]}]</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script>
+  // Hide animated elements until Motion runs; fall back to visible if it never loads.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('m-pending');
+    setTimeout(function () { document.documentElement.classList.remove('m-pending'); }, 3000);
+  }
+</script>
+<style>
+/* Shortap design system tokens (shared with index.html) */
+:root {
+  --background: oklch(100% 0 0); --foreground: oklch(16% 0 0); --card: oklch(100% 0 0); --card-edge: #ffffff00;
+  --surface: oklch(97.6% 0 0); --muted: oklch(97.2% 0 0); --muted-foreground: oklch(66% 0 0); --text-secondary: oklch(50% 0 0);
+  --primary: oklch(16% 0 0); --primary-foreground: oklch(100% 0 0); --primary-tint: #2828281a;
+  --border: oklch(92.5% 0 0); --hairline: oklch(90% 0 0); --ring: oklch(16% 0 0); --glass: #ffffffd9;
+  --tap-violet-1: #a78bfa; --tap-violet-2: #7c3aed; --tap-violet-3: #3b82f6;
+  --tap-sky-1: #67e8f9; --tap-sky-2: #22a7ee; --tap-sky-3: #2563eb;
+  --tap-teal-1: #6ee7b7; --tap-teal-2: #14b8a6; --tap-teal-3: #0891b2;
+  --tap-orange-1: #fcd34d; --tap-orange-2: #fb923c; --tap-orange-3: #f97316;
+  --tap-pink-1: #fbcfe8; --tap-pink-2: #f472b6; --tap-pink-3: #a855f7;
+  --tap-aqua-1: #93c5fd; --tap-aqua-2: #38bdf8; --tap-aqua-3: #2dd4bf;
+  --tap-indigo: #8b5cf6; --tap-blue: #3b82f6;
+  --chip-violet-ink: #5b3df5;
+  --chip-coral-ink: #e2483c;
+  --brand-1: #3b82f6; --brand-2: #2a5bd7; --brand-3: #1c3581;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --radius-icon: 9px; --radius-base: 20px; --radius-tile: 28px; --radius-card: 32px; --radius-full: 9999px;
+  --shadow-soft: 0 1px 2px rgba(0,0,0,0.04), 0 12px 40px -12px rgba(0,0,0,0.12);
+  --shadow-lift: 0 2px 4px rgba(0,0,0,0.05), 0 30px 70px -24px rgba(0,0,0,0.22);
+  --shadow-button: 0 2px 8px -2px rgba(0,0,0,0.18);
+  --shadow-nav: 0 8px 30px -10px rgba(0,0,0,0.12);
+  --shadow-icon: 0 1px 3px 0 rgba(0,0,0,0.1), 0 1px 2px -1px rgba(0,0,0,0.1);
+  --shadow-gloss: inset 0 1.5px 0 rgba(255,255,255,0.55), inset 0 -2px 8px rgba(0,0,0,0.12), 0 6px 12px -4px rgba(0,0,0,0.12);
+  --ease: cubic-bezier(.4,0,.2,1); --spring: cubic-bezier(.22,1,.36,1);
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+body { margin: 0; background: var(--background); color: var(--foreground); font-family: var(--font-sans); font-size: 16px; line-height: 24px; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.wrap { max-width: 72rem; margin: 0 auto; padding: 0 24px; }
+.section { padding: 96px 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+p { text-wrap: pretty; }
+.headline { font-size: 48px; line-height: 1; font-weight: 800; letter-spacing: -0.04em; }
+.lead { margin: 20px auto 0; font-size: 20px; line-height: 28px; color: var(--muted-foreground); max-width: 42rem; }
+.label { font-size: 14px; line-height: 20px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--muted-foreground); }
+.caption { font-size: 12px; line-height: 16px; color: var(--text-secondary); }
+.mono { font-family: var(--font-mono); font-size: .92em; }
+@media (min-width: 768px) { .section { padding: 128px 0; } }
+@media (max-width: 767px) { .headline { font-size: 30px; line-height: 36px; } .lead { font-size: 18px; } }
+
+/* Button */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: var(--radius-full); font: inherit; font-weight: 700; letter-spacing: -0.035em; text-decoration: none; cursor: pointer; white-space: nowrap; transition: transform .15s var(--ease), box-shadow .15s var(--ease), background-color .15s, color .15s; }
+.btn--primary { background: var(--primary); color: var(--primary-foreground); box-shadow: var(--shadow-button); }
+.btn--primary:hover { transform: translateY(-1px); box-shadow: var(--shadow-lift); }
+.btn--primary:active { transform: none; }
+.btn--ghost { background: transparent; color: var(--muted-foreground); font-weight: 600; letter-spacing: 0; }
+.btn--ghost:hover { background: var(--muted); color: var(--foreground); }
+.btn--ghost[aria-current="page"] { background: var(--muted); color: var(--foreground); }
+.btn--sm { font-size: 14px; line-height: 20px; padding: 6px 14px; }
+.btn--ghost.btn--sm { padding: 6px 12px; }
+.btn--lg { font-size: 16px; line-height: 24px; padding: 16px 32px; }
+
+/* Nav */
+.nav-shell { position: fixed; top: 16px; left: 0; right: 0; z-index: 50; display: flex; justify-content: center; padding: 0 16px; pointer-events: none; }
+.nav { pointer-events: auto; display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 12px; border-radius: var(--radius-full); background: var(--glass); border: 1px solid var(--hairline); -webkit-backdrop-filter: blur(40px); backdrop-filter: blur(40px); box-shadow: var(--shadow-nav); }
+.brand { display: flex; align-items: center; gap: 8px; padding: 2px 8px 2px 0; font-size: 16px; line-height: 24px; font-weight: 800; letter-spacing: -0.025em; text-decoration: none; color: var(--foreground); }
+.app-icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--radius-icon); background: linear-gradient(180deg, var(--brand-1) 0%, var(--brand-2) 45%, var(--brand-3) 100%); color: #fff; box-shadow: var(--shadow-icon), inset 0 1px 0 rgba(255,255,255,.45); }
+.nav__links { display: flex; align-items: center; gap: 4px; }
+@media (max-width: 680px) { .nav__links { display: none; } }
+
+/* Gloss tones */
+.tone--violet { --g1: var(--tap-violet-1); --g2: var(--tap-violet-2); --g3: var(--tap-violet-3); --glow: rgba(124,58,237,.6); }
+.tone--sky    { --g1: var(--tap-sky-1);    --g2: var(--tap-sky-2);    --g3: var(--tap-sky-3);    --glow: rgba(29,143,214,.6); }
+.tone--teal   { --g1: var(--tap-teal-1);   --g2: var(--tap-teal-2);   --g3: var(--tap-teal-3);   --glow: rgba(13,148,136,.6); }
+.tone--orange { --g1: var(--tap-orange-1); --g2: var(--tap-orange-2); --g3: var(--tap-orange-3); --glow: rgba(249,115,22,.6); }
+.tone--pink   { --g1: var(--tap-pink-1);   --g2: var(--tap-pink-2);   --g3: var(--tap-pink-3);   --glow: rgba(219,95,168,.6); }
+.tone--aqua   { --g1: var(--tap-aqua-1);   --g2: var(--tap-aqua-2);   --g3: var(--tap-aqua-3);   --glow: rgba(43,159,214,.6); }
+.b__dot { position: relative; display: grid; place-items: center; width: 32px; height: 32px; flex-shrink: 0; border-radius: var(--radius-full); color: #fff; background: linear-gradient(165deg, var(--g1) 0%, var(--g2) 55%, var(--g3) 100%); box-shadow: var(--shadow-gloss), 0 10px 20px -8px var(--glow); }
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--radius-full); background: var(--primary-tint); color: var(--primary); font-size: 14px; line-height: 20px; font-weight: 700; }
+
+/* Header */
+.log-hero { padding: 152px 0 0; text-align: center; }
+.log-hero .lead { margin-top: 20px; }
+.log-hero__icon { display: block; width: 112px; height: 112px; margin: 0 auto 20px; filter: drop-shadow(0 20px 26px rgba(28,53,129,.3)); }
+@media (max-width: 767px) { .log-hero { padding-top: 128px; } .log-hero__icon { width: 96px; height: 96px; } }
+
+/* Release timeline: sticky version rail on the left, release card on the right */
+.releases { max-width: 60rem; margin: 0 auto; display: flex; flex-direction: column; gap: 56px; }
+.release { display: grid; grid-template-columns: 180px 1fr; gap: 40px; align-items: start; }
+.release__rail { position: sticky; top: 104px; display: flex; flex-direction: column; gap: 10px; }
+.release__ver { font-size: 40px; line-height: 1; font-weight: 900; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; text-decoration: none; }
+.release__ver:hover { opacity: .7; }
+.release__date { font-family: var(--font-mono); font-size: 13px; line-height: 18px; color: var(--text-secondary); }
+.release__rail .badge { width: fit-content; }
+.badge--latest { color: #fff; background: linear-gradient(180deg, var(--brand-1) -25%, var(--brand-2) 50%, var(--brand-3) 115%); box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 2px 0 color-mix(in oklab, var(--brand-3) 70%, #000), 0 8px 16px -8px rgba(42,91,215,.6); text-shadow: 0 1px 1px rgba(0,0,0,.18); }
+.release__eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.release__eyebrow .b__dot { width: 28px; height: 28px; }
+.release__card { background: var(--card); border-radius: var(--radius-card); box-shadow: var(--shadow-lift); padding: 40px; }
+.release__title { font-size: 28px; line-height: 34px; font-weight: 800; letter-spacing: -0.035em; }
+.release__summary { margin: 10px 0 0; font-size: 17px; line-height: 26px; color: var(--text-secondary); max-width: 38rem; }
+.group { margin-top: 32px; }
+.group__head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.kind { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: var(--radius-full); font-size: 12px; line-height: 16px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+.kind--new { background: color-mix(in oklab, var(--tap-teal-2) 14%, #fff); color: #0f766e; }
+.kind--improved { background: color-mix(in oklab, var(--tap-violet-2) 12%, #fff); color: var(--chip-violet-ink); }
+.kind--fixed { background: color-mix(in oklab, var(--tap-orange-3) 14%, #fff); color: #b44a06; }
+.items { list-style: none; margin: 0; padding: 6px 16px; border-radius: 20px; background: var(--surface); }
+.item { display: flex; align-items: flex-start; gap: 14px; padding: 14px 0; border-top: 1px solid var(--border); }
+.item:first-child { border-top: 0; }
+.item .b__dot { width: 28px; height: 28px; margin-top: 1px; }
+.item__text { flex: 1; min-width: 0; }
+.item__title { font-weight: 700; letter-spacing: -0.015em; }
+.item__desc { margin: 2px 0 0; font-size: 15px; line-height: 22px; color: var(--text-secondary); }
+.release__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 14px; line-height: 20px; color: var(--text-secondary); }
+.release__foot svg { flex-shrink: 0; }
+.release__foot span { display: inline-flex; align-items: center; gap: 6px; }
+@media (max-width: 860px) {
+  .release { grid-template-columns: 1fr; gap: 16px; }
+  .release__rail { position: static; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 8px 14px; }
+  .release__ver { font-size: 32px; }
+}
+@media (max-width: 640px) { .release__card { padding: 24px; } .items { padding: 4px 14px; } .release__title { font-size: 22px; line-height: 28px; } }
+
+/* Final CTA + footer */
+.final { text-align: center; }
+.final .btn { margin-top: 32px; }
+.final-icon { display: block; width: 128px; height: 128px; margin: 0 auto 20px; filter: drop-shadow(0 24px 30px rgba(28,53,129,.3)); }
+.w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.w > span { display: inline-block; }
+footer { border-top: 1px solid var(--hairline); padding: 40px 0 56px; }
+.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+.foot nav { display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px; }
+.foot nav a { text-decoration: none; color: var(--text-secondary); transition: color .15s; }
+.foot nav a:hover, .foot nav a[aria-current="page"] { color: var(--foreground); }
+.foot .caption { margin-top: 4px; }
+
+.m-pending [data-reveal] { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn { transition: none; }
+}
+</style>
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.elerion.com/js/pa-HDVtITyB4aJ1muAdIYQ9c.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M20 8H5"/><path d="m9 4-4 4 4 4"/><path d="M4 16h15"/><path d="m15 12 4 4-4 4"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.4a3.2 3.2 0 0 0-2.8-1.4c-1.8 0-3 .9-3 2.1 0 2.9 6.1 1.6 6.1 4.5 0 1.3-1.3 2.3-3.2 2.3a3.6 3.6 0 0 1-3.1-1.6"/><path d="M12 6v2"/><path d="M12 16.9V18"/></symbol>
+    <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.4 2.4 0 0 1 0-3.4l2.6-2.6a2.4 2.4 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></symbol>
+    <symbol id="i-thermo" viewBox="0 0 24 24"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-cursor" viewBox="0 0 24 24"><path d="M17 22h-1a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4h1"/><path d="M7 22h1a4 4 0 0 0 4-4v-1"/><path d="M7 2h1a4 4 0 0 1 4 4v1"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><path d="M3.3 15.3A1 1 0 0 0 4 17h16a1 1 0 0 0 .7-1.7C19.4 14 18 12.6 18 8A6 6 0 0 0 6 8c0 4.6-1.4 6-2.7 7.3"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-apple" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></symbol>
+    <symbol id="i-slider" viewBox="0 0 24 24"><path d="M21 4h-7"/><path d="M10 4H3"/><path d="M21 12h-9"/><path d="M8 12H3"/><path d="M21 20h-5"/><path d="M12 20H3"/><path d="M14 2v4"/><path d="M8 10v4"/><path d="M16 18v4"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></symbol>
+  </defs>
+</svg>
+
+<div class="nav-shell">
+  <header class="nav">
+    <a class="brand" href="index.html" aria-label="World Time home">
+      <img src="icon-192.png" width="32" height="32" alt="" style="width:32px;height:32px;margin:-2px">
+      World Time
+    </a>
+    <nav class="nav__links" aria-label="Sections">
+      <a class="btn btn--ghost btn--sm" href="index.html#features">Features</a>
+      <a class="btn btn--ghost btn--sm" href="index.html#faq">FAQ</a>
+      <a class="btn btn--ghost btn--sm" href="blog/">Blog</a>
+      <a class="btn btn--ghost btn--sm" href="tools/">Tools</a>
+      <a class="btn btn--ghost btn--sm" href="changelog.html" aria-current="page">Changelog</a>
+    </nav>
+    <a class="btn btn--primary btn--sm" href="index.html#download">Download</a>
+  </header>
+</div>
+
+<main id="top">
+
+  <section class="log-hero">
+    <div class="wrap" data-reveal>
+      <img class="log-hero__icon" src="icon-512.png" width="112" height="112" alt="World Time app icon">
+      <h1 class="headline">What's new in World Time.</h1>
+      <p class="lead">Every World Time release, what it adds and what it fixes.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:80px">
+    <div class="wrap">
+      <div class="releases">
+
+        <!-- Generated from CHANGELOG.md by build-changelog.mjs. Edit CHANGELOG.md, not this block. -->
+        <!-- changelog:start -->
+        <article class="release" id="v1.0.1" data-reveal>
+          <div class="release__rail">
+            <a class="release__ver" href="#v1.0.1">1.0.1</a>
+            <time class="release__date" datetime="2026-12-19">December 19, 2026</time>
+            <span class="badge badge--latest">Latest</span>
+          </div>
+          <div class="release__card">
+            <div class="release__eyebrow"><span class="b__dot tone--sky"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-refresh"/></svg></span><span class="label">Sharing</span></div>
+            <h2 class="release__title">Tell a friend from the menu.</h2>
+            <p class="release__summary">Three new menu items, for finding more menu bar apps and passing World Time on.</p>
+
+            <div class="group">
+              <div class="group__head"><span class="kind kind--new">New</span></div>
+              <ul class="items">
+                <li class="item">
+                  <span class="b__dot tone--sky"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-globe"/></svg></span>
+                  <div class="item__text"><div class="item__title">More Menu Bar Apps…</div><p class="item__desc">Opens the collection of small Mac apps World Time belongs to.</p></div>
+                </li>
+                <li class="item">
+                  <span class="b__dot tone--sky"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-bell"/></svg></span>
+                  <div class="item__text"><div class="item__title">Newsletter…</div><p class="item__desc">Hear about new apps and releases.</p></div>
+                </li>
+                <li class="item">
+                  <span class="b__dot tone--sky"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-copy"/></svg></span>
+                  <div class="item__text"><div class="item__title">Copy Download Link to Share</div><p class="item__desc">Puts the download link on your clipboard, ready to send.</p></div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="release" id="v1.0.0" data-reveal>
+          <div class="release__rail">
+            <a class="release__ver" href="#v1.0.0">1.0.0</a>
+            <time class="release__date" datetime="2026-12-19">December 19, 2026</time>
+          </div>
+          <div class="release__card">
+            <div class="release__eyebrow"><span class="b__dot tone--violet"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-globe"/></svg></span><span class="label">First release</span></div>
+            <h2 class="release__title">Your time zones, right in the menu bar.</h2>
+            <p class="release__summary">Up to three clocks in the menu bar, each labeled with a flag or a short time zone name. Free.</p>
+
+            <div class="group">
+              <div class="group__head"><span class="kind kind--new">New</span><span class="label">Features</span></div>
+              <ul class="items">
+                <li class="item">
+                  <span class="b__dot tone--violet"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-clock"/></svg></span>
+                  <div class="item__text"><div class="item__title">Up to three clocks</div><p class="item__desc">Each is its own menu bar item that you can ⌘-drag into place, and menu bar managers remember where it goes.</p></div>
+                </li>
+                <li class="item">
+                  <span class="b__dot tone--violet"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-tag"/></svg></span>
+                  <div class="item__text"><div class="item__title">Flag or time zone label</div><p class="item__desc">A flag (🇺🇸 10:42), a short name (PT, ET, CET, JST, UTC…), both, or the time alone. Short names follow daylight saving time, and you can type your own label of up to five characters.</p></div>
+                </li>
+                <li class="item">
+                  <span class="b__dot tone--violet"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-list"/></svg></span>
+                  <div class="item__text"><div class="item__title">All your zones at a glance</div><p class="item__desc">Click any clock for a list with each zone's date, its offset from your time, and &quot;tomorrow&quot; or &quot;yesterday&quot; when the day differs. Your local time is listed too.</p></div>
+                </li>
+                <li class="item">
+                  <span class="b__dot tone--violet"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-slider"/></svg></span>
+                  <div class="item__text"><div class="item__title">Time travel</div><p class="item__desc">Drag the slider to see every zone up to 24 hours earlier or later, in 15-minute steps.</p></div>
+                </li>
+                <li class="item">
+                  <span class="b__dot tone--violet"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-copy"/></svg></span>
+                  <div class="item__text"><div class="item__title">Copy a time</div><p class="item__desc">Click a row to copy it, for example <span class="mono">4:00 PM CET (Bratislava), Thu, Dec 19</span>.</p></div>
+                </li>
+                <li class="item">
+                  <span class="b__dot tone--violet"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-search"/></svg></span>
+                  <div class="item__text"><div class="item__title">Find any zone</div><p class="item__desc">Search by city, country, zone name or abbreviation.</p></div>
+                </li>
+                <li class="item">
+                  <span class="b__dot tone--violet"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-lock"/></svg></span>
+                  <div class="item__text"><div class="item__title">Hide a clock</div><p class="item__desc">Keep it out of the menu bar and in the dropdown list only.</p></div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="group">
+              <div class="group__head"><span class="kind kind--new">New</span><span class="label">Free and private</span></div>
+              <ul class="items">
+                <li class="item">
+                  <span class="b__dot tone--violet"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-gift"/></svg></span>
+                  <div class="item__text"><div class="item__title">Free</div><p class="item__desc">No account, trial or license key.</p></div>
+                </li>
+                <li class="item">
+                  <span class="b__dot tone--violet"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-shield"/></svg></span>
+                  <div class="item__text"><div class="item__title">Private</div><p class="item__desc">Nothing is collected. The only network request is the update check.</p></div>
+                </li>
+                <li class="item">
+                  <span class="b__dot tone--violet"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-apple"/></svg></span>
+                  <div class="item__text"><div class="item__title">Requirements</div><p class="item__desc">macOS 14 Sonoma or later, on Apple silicon and Intel. 12-hour, 24-hour or system time format, launch at login, and automatic updates.</p></div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </article>
+        <!-- changelog:end -->
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section final" id="download" style="padding-top:0">
+    <div class="wrap" data-reveal>
+      <img class="final-icon" src="icon-512.png" width="128" height="128" alt="" loading="lazy" decoding="async">
+      <h2 class="headline">Get the latest World Time.</h2>
+      <p class="lead">Free, with no account. It updates itself from here on.</p>
+      <a class="btn btn--primary btn--lg" href="https://downloads.menubarapps.app/worldtime/WorldTime.zip"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow"/></svg>Download for macOS</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="index.html"><img src="icon-192.png" width="32" height="32" alt="" loading="lazy" decoding="async" style="width:32px;height:32px;margin:-2px">World Time</a>
+      <p class="caption">Made for macOS · Free, with no account</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="index.html#try">Try it</a>
+      <a href="index.html#features">Features</a>
+      <a href="index.html#free">Free</a>
+      <a href="index.html#free">Free</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="changelog.html" aria-current="page">Changelog</a>
+      <a href="blog/">Blog</a>
+      <a href="tools/">Tools</a>
+    </nav>
+  </div>
+</footer>
+
+<script type="module">
+import { animate, inView, stagger } from 'https://cdn.jsdelivr.net/npm/motion@11.11.13/+esm';
+
+const root = document.documentElement;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const out = [0.22, 1, 0.36, 1];
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+if (reduce) {
+  root.classList.remove('m-pending');
+} else {
+  $$('[data-reveal]').forEach(el => animate(el, { opacity: 0, y: 40 }, { duration: 0 }));
+  // Headlines: words rise out of a mask
+  const heads = $$('main .headline').filter(h => !h.children.length);
+  heads.forEach(h => {
+    h.setAttribute('aria-label', h.textContent);
+    h.innerHTML = h.textContent.trim().split(/\s+/).map(w => '<span class="w" aria-hidden="true"><span>' + w + '</span></span>').join(' ');
+    animate($$('.w > span', h), { y: '110%' }, { duration: 0 });
+  });
+  const items = $$('.release');
+  items.forEach(r => animate($$('.item', r), { opacity: 0, x: -14 }, { duration: 0 }));
+  root.classList.remove('m-pending');
+
+  inView('[data-reveal]', ({ target }) => { animate(target, { opacity: 1, y: 0 }, { duration: 0.6, ease: out }); }, { amount: 0.1 });
+  heads.forEach(h => inView(h, () => {
+    animate($$('.w > span', h), { y: '0%' }, { duration: 0.55, delay: stagger(0.04, { startDelay: 0.05 }), ease: out });
+  }, { amount: 0.6 }));
+  items.forEach(r => inView(r, () => {
+    animate($$('.item', r), { opacity: 1, x: 0 }, { duration: 0.4, delay: stagger(0.04, { startDelay: 0.15 }), ease: out });
+  }, { amount: 0.1 }));
+
+}
+</script>
+</body>
+</html>

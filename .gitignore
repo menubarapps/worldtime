@@ -4,3 +4,5 @@ build/
 # Private, local only
 app.conf
 RELEASING.md
+NEW_APP_PROMPT.md
+NEW_APP_WEB_PROMPT.md

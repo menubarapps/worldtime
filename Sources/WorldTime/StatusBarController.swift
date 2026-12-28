@@ -9,6 +9,7 @@ final class StatusBarController: NSObject, NSMenuDelegate {
     private let settings: AppSettings
     private var statusItems: [NSStatusItem] = []
     private var timer: Timer?
+    private var shareWindow: ShareWindowController?
     /// Time travel: minutes added to "now" in the open menu. Back to zero when the menu closes.
     private var shift = 0
     private var openMenu: NSMenu?
@@ -153,7 +154,7 @@ final class StatusBarController: NSObject, NSMenuDelegate {
         menu.addItem(.separator())
         menu.addItem(command("More Menu Bar Apps…", #selector(openMoreApps)))
         menu.addItem(command("Newsletter…", #selector(openNewsletter)))
-        menu.addItem(command("Copy Download Link to Share", #selector(copyShareLink)))
+        menu.addItem(command("Share World Time…", #selector(openShare)))
         menu.addItem(.separator())
         menu.addItem(command("Quit World Time", #selector(NSApplication.terminate(_:)), target: NSApp))
         refreshRows()
@@ -332,9 +333,11 @@ final class StatusBarController: NSObject, NSMenuDelegate {
     @objc private func checkForUpdates() { Updater.shared.checkForUpdates() }
     @objc private func openMoreApps() { NSWorkspace.shared.open(URL(string: "https://menubarapps.app")!) }
     @objc private func openNewsletter() { NSWorkspace.shared.open(URL(string: "https://menubarapps.app/newsletter")!) }
-    @objc private func copyShareLink() {
-        NSPasteboard.general.clearContents()
-        NSPasteboard.general.setString("https://menubarapps.app", forType: .string)
+    @objc private func openShare() { showShare() }
+
+    func showShare() {
+        if shareWindow == nil { shareWindow = ShareWindowController() }
+        shareWindow?.show()
     }
 }
 

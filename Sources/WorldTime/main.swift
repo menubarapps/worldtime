@@ -24,6 +24,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             let name = CommandLine.arguments.indices.contains(i + 1) ? CommandLine.arguments[i + 1] : ""
             showSettings(tab: SettingsTab(rawValue: name) ?? .general)
         }
+        // `--share` opens the share window at launch.
+        if CommandLine.arguments.contains("--share") { status.showShare() }
         #endif
     }
 

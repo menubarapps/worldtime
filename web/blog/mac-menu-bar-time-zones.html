@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Show Multiple Time Zones in the Mac Menu Bar</title>
+<meta name="description" content="macOS can't add a second clock to the menu bar on its own. Here's how to show up to three time zones there for free, plus Apple's built-in world clock widgets.">
+<link rel="canonical" href="https://menubarapps.app/worldtime/blog/mac-menu-bar-time-zones">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#2a5bd7">
+<meta name="author" content="World Time">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../favicon-16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta property="og:site_name" content="World Time">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://menubarapps.app/worldtime/blog/mac-menu-bar-time-zones">
+<meta property="og:title" content="How to Show Multiple Time Zones in the Mac Menu Bar">
+<meta property="og:description" content="macOS can't add a second clock to the menu bar on its own. Here's how to show up to three time zones there for free, plus Apple's built-in world clock widgets.">
+<meta property="og:image" content="https://menubarapps.app/worldtime/og-image.png">
+<meta property="og:image:secure_url" content="https://menubarapps.app/worldtime/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="World Time, time zone clocks for the macOS menu bar">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Show Multiple Time Zones in the Mac Menu Bar">
+<meta name="twitter:description" content="macOS can't add a second clock to the menu bar on its own. Here's how to show up to three time zones there for free, plus Apple's built-in world clock widgets.">
+<meta name="twitter:image" content="https://menubarapps.app/worldtime/og-image.png">
+<meta name="twitter:image:alt" content="World Time, time zone clocks for the macOS menu bar">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to Show Multiple Time Zones in the Mac Menu Bar", "description": "macOS can't add a second clock to the menu bar on its own. Here's how to show up to three time zones there for free, plus Apple's built-in world clock widgets.", "url": "https://menubarapps.app/worldtime/blog/mac-menu-bar-time-zones", "mainEntityOfPage": "https://menubarapps.app/worldtime/blog/mac-menu-bar-time-zones", "image": "https://menubarapps.app/worldtime/og-image.png", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "inLanguage": "en", "author": {"@type": "Person", "name": "Csaba Kissi", "url": "https://csabakissi.com"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Menu Bar Apps", "item": "https://menubarapps.app/"}, {"@type": "ListItem", "position": 2, "name": "World Time", "item": "https://menubarapps.app/worldtime/"}, {"@type": "ListItem", "position": 3, "name": "Blog", "item": "https://menubarapps.app/worldtime/blog/"}, {"@type": "ListItem", "position": 4, "name": "Multiple time zones in the Mac menu bar", "item": "https://menubarapps.app/worldtime/blog/mac-menu-bar-time-zones"}]}]</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script>
+  // Hide animated elements until Motion runs; fall back to visible if it never loads.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('m-pending');
+    setTimeout(function () { document.documentElement.classList.remove('m-pending'); }, 3000);
+  }
+</script>
+<style>
+/* Shortap design system tokens (shared with index.html) */
+:root {
+  --background: oklch(100% 0 0); --foreground: oklch(16% 0 0); --card: oklch(100% 0 0); --card-edge: #ffffff00;
+  --surface: oklch(97.6% 0 0); --muted: oklch(97.2% 0 0); --muted-foreground: oklch(66% 0 0); --text-secondary: oklch(50% 0 0);
+  --primary: oklch(16% 0 0); --primary-foreground: oklch(100% 0 0); --primary-tint: #2828281a;
+  --border: oklch(92.5% 0 0); --hairline: oklch(90% 0 0); --ring: oklch(16% 0 0); --glass: #ffffffd9;
+  --tap-violet-1: #a78bfa; --tap-violet-2: #7c3aed; --tap-violet-3: #3b82f6;
+  --tap-sky-1: #67e8f9; --tap-sky-2: #22a7ee; --tap-sky-3: #2563eb;
+  --tap-teal-1: #6ee7b7; --tap-teal-2: #14b8a6; --tap-teal-3: #0891b2;
+  --tap-orange-1: #fcd34d; --tap-orange-2: #fb923c; --tap-orange-3: #f97316;
+  --tap-pink-1: #fbcfe8; --tap-pink-2: #f472b6; --tap-pink-3: #a855f7;
+  --tap-aqua-1: #93c5fd; --tap-aqua-2: #38bdf8; --tap-aqua-3: #2dd4bf;
+  --tap-indigo: #8b5cf6; --tap-blue: #3b82f6;
+  --chip-violet-ink: #5b3df5;
+  --chip-coral-ink: #e2483c;
+  --brand-1: #3b82f6; --brand-2: #2a5bd7; --brand-3: #1c3581;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-mac: "Twemoji Country Flags", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", sans-serif;
+  --mac-blue: #0a65e8;
+  --radius-icon: 9px; --radius-base: 20px; --radius-tile: 28px; --radius-card: 32px; --radius-full: 9999px;
+  --shadow-soft: 0 1px 2px rgba(0,0,0,0.04), 0 12px 40px -12px rgba(0,0,0,0.12);
+  --shadow-lift: 0 2px 4px rgba(0,0,0,0.05), 0 30px 70px -24px rgba(0,0,0,0.22);
+  --shadow-button: 0 2px 8px -2px rgba(0,0,0,0.18);
+  --shadow-nav: 0 8px 30px -10px rgba(0,0,0,0.12);
+  --shadow-icon: 0 1px 3px 0 rgba(0,0,0,0.1), 0 1px 2px -1px rgba(0,0,0,0.1);
+  --shadow-gloss: inset 0 1.5px 0 rgba(255,255,255,0.55), inset 0 -2px 8px rgba(0,0,0,0.12), 0 6px 12px -4px rgba(0,0,0,0.12);
+  --ease: cubic-bezier(.4,0,.2,1); --spring: cubic-bezier(.22,1,.36,1);
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+body { margin: 0; background: var(--background); color: var(--foreground); font-family: var(--font-sans); font-size: 16px; line-height: 24px; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.wrap { max-width: 72rem; margin: 0 auto; padding: 0 24px; }
+.section { padding: 96px 0; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+p { text-wrap: pretty; }
+.headline { font-size: 48px; line-height: 1; font-weight: 800; letter-spacing: -0.04em; }
+.lead { margin: 20px auto 0; font-size: 20px; line-height: 28px; color: var(--muted-foreground); max-width: 42rem; }
+.label { font-size: 14px; line-height: 20px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--muted-foreground); }
+.caption { font-size: 12px; line-height: 16px; color: var(--text-secondary); }
+.mono { font-family: var(--font-mono); font-size: .92em; }
+@media (min-width: 768px) { .section { padding: 128px 0; } }
+@media (max-width: 767px) { .headline { font-size: 30px; line-height: 36px; } .lead { font-size: 18px; } }
+
+/* Button */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: var(--radius-full); font: inherit; font-weight: 700; letter-spacing: -0.035em; text-decoration: none; cursor: pointer; white-space: nowrap; transition: transform .15s var(--ease), box-shadow .15s var(--ease), background-color .15s, color .15s; }
+.btn--primary { background: var(--primary); color: var(--primary-foreground); box-shadow: var(--shadow-button); }
+.btn--primary:hover { transform: translateY(-1px); box-shadow: var(--shadow-lift); }
+.btn--primary:active { transform: none; }
+.btn--ghost { background: transparent; color: var(--muted-foreground); font-weight: 600; letter-spacing: 0; }
+.btn--ghost:hover { background: var(--muted); color: var(--foreground); }
+.btn--ghost[aria-current="page"] { background: var(--muted); color: var(--foreground); }
+.btn--sm { font-size: 14px; line-height: 20px; padding: 6px 14px; }
+.btn--ghost.btn--sm { padding: 6px 12px; }
+.btn--lg { font-size: 16px; line-height: 24px; padding: 16px 32px; }
+
+/* Nav */
+.nav-shell { position: fixed; top: 16px; left: 0; right: 0; z-index: 50; display: flex; justify-content: center; padding: 0 16px; pointer-events: none; }
+.nav { pointer-events: auto; display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 12px; border-radius: var(--radius-full); background: var(--glass); border: 1px solid var(--hairline); -webkit-backdrop-filter: blur(40px); backdrop-filter: blur(40px); box-shadow: var(--shadow-nav); }
+.brand { display: flex; align-items: center; gap: 8px; padding: 2px 8px 2px 0; font-size: 16px; line-height: 24px; font-weight: 800; letter-spacing: -0.025em; text-decoration: none; color: var(--foreground); }
+.app-icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--radius-icon); background: linear-gradient(180deg, var(--brand-1) 0%, var(--brand-2) 45%, var(--brand-3) 100%); color: #fff; box-shadow: var(--shadow-icon), inset 0 1px 0 rgba(255,255,255,.45); }
+.nav__links { display: flex; align-items: center; gap: 4px; }
+@media (max-width: 680px) { .nav__links { display: none; } }
+
+/* Gloss tones */
+.tone--violet { --g1: var(--tap-violet-1); --g2: var(--tap-violet-2); --g3: var(--tap-violet-3); --glow: rgba(124,58,237,.6); }
+.tone--sky    { --g1: var(--tap-sky-1);    --g2: var(--tap-sky-2);    --g3: var(--tap-sky-3);    --glow: rgba(29,143,214,.6); }
+.tone--teal   { --g1: var(--tap-teal-1);   --g2: var(--tap-teal-2);   --g3: var(--tap-teal-3);   --glow: rgba(13,148,136,.6); }
+.tone--orange { --g1: var(--tap-orange-1); --g2: var(--tap-orange-2); --g3: var(--tap-orange-3); --glow: rgba(249,115,22,.6); }
+.tone--pink   { --g1: var(--tap-pink-1);   --g2: var(--tap-pink-2);   --g3: var(--tap-pink-3);   --glow: rgba(219,95,168,.6); }
+.tone--aqua   { --g1: var(--tap-aqua-1);   --g2: var(--tap-aqua-2);   --g3: var(--tap-aqua-3);   --glow: rgba(43,159,214,.6); }
+.b__dot { position: relative; display: grid; place-items: center; width: 32px; height: 32px; flex-shrink: 0; border-radius: var(--radius-full); color: #fff; background: linear-gradient(165deg, var(--g1) 0%, var(--g2) 55%, var(--g3) 100%); box-shadow: var(--shadow-gloss), 0 10px 20px -8px var(--glow); }
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--radius-full); background: var(--primary-tint); color: var(--primary); font-size: 14px; line-height: 20px; font-weight: 700; }
+
+/* Mac menu bar and menu (from index.html) */
+.menubar { position: relative; z-index: 4; display: flex; align-items: center; justify-content: flex-end; gap: 4px; height: 34px; padding: 0 14px; border-radius: 14px 14px 0 0; background: linear-gradient(90deg, #d4e2fb, #dfe3f3 50%, #ccd8f2); color: #1a1a1a; font-family: var(--font-mac); font-size: 13px; font-weight: 500; }
+.menubar__item { display: flex; align-items: center; height: 24px; padding: 0 7px; border-radius: 6px; white-space: nowrap; opacity: .85; }
+.menubar__sys { padding: 0 6px; }
+.macbtn { display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border: 0; border-radius: 6px; background: #fff; box-shadow: 0 0 0 .5px rgba(0,0,0,.2), 0 1px 1.5px rgba(0,0,0,.12); font: inherit; font-size: 13px; color: #1d1d1f; cursor: default; white-space: nowrap; }
+.macbtn:active, .macbtn.is-press { background: #e8e8ea; }
+.macbtn:disabled { color: #b0b0b5; }
+.macbtn--sm { height: 19px; padding: 0 8px; font-size: 11px; }
+.nsmenu { position: absolute; top: 4px; left: 560px; z-index: 3; width: 340px; padding: 5px; border-radius: 10px; background: rgba(246,246,246,.88); -webkit-backdrop-filter: blur(30px) saturate(1.6); backdrop-filter: blur(30px) saturate(1.6); box-shadow: 0 0 0 .5px rgba(0,0,0,.22), 0 18px 50px -12px rgba(0,0,0,.35); font-family: var(--font-mac); font-size: 13px; line-height: 16px; color: #1d1d1f; transition: left .45s var(--spring), opacity .18s, transform .18s; transform-origin: 50% 0; }
+.mi { display: flex; align-items: center; gap: 6px; width: 100%; min-height: 22px; padding: 3px 12px; border: 0; border-radius: 5px; background: transparent; font: inherit; color: inherit; text-align: left; white-space: nowrap; position: relative; }
+.mi--off { color: #9a9a9f; }
+.msep { height: 1px; margin: 5px 12px; background: rgba(0,0,0,.1); }
+.mrow { display: block; padding: 4px 12px 5px; }
+.mrow__top { display: flex; align-items: baseline; gap: 18px; }
+.mrow__name { flex: 1; font-weight: 500; overflow: hidden; text-overflow: ellipsis; }
+.mrow__time { font-size: 15px; line-height: 19px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.mrow__detail { display: block; margin-top: 1px; font-size: 11px; line-height: 14px; color: #86868b; }
+.mrow.is-copied .mrow__copied { opacity: 1; }
+.mrow.is-copied .mrow__detail { visibility: hidden; }
+.tt { padding: 6px 14px 4px; }
+.tt__head { display: flex; justify-content: space-between; font-size: 11px; line-height: 14px; color: #86868b; font-weight: 500; }
+.tt__val { color: #1d1d1f; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tt__ctl { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.tt__track { position: relative; flex: 1; height: 22px; }
+.tt__ticks { position: absolute; left: 8px; right: 8px; bottom: 0; height: 4px; background: repeating-linear-gradient(90deg, #b5b5ba 0 1px, transparent 1px 12.5%); background-size: calc(100% + 1px) 100%; }
+.tt input { position: absolute; inset: 0; width: 100%; height: 18px; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; cursor: default; --p: 50%; }
+.tt input::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--mac-blue) var(--p), #d1d1d6 var(--p)); }
+.tt input::-moz-range-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--mac-blue) var(--p), #d1d1d6 var(--p)); }
+.tt input::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: -6px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 .5px rgba(0,0,0,.25), 0 1px 3px rgba(0,0,0,.3); }
+.tt input::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 .5px rgba(0,0,0,.25), 0 1px 3px rgba(0,0,0,.3); }
+.tt__scale { display: flex; justify-content: space-between; margin: 3px 60px 0 2px; font-size: 9px; line-height: 12px; color: #a1a1a6; font-variant-numeric: tabular-nums; }
+
+/* FAQ (from index.html) */
+.faq { max-width: 56rem; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+.faq details { background: var(--card); border: 1px solid var(--card-edge); border-radius: var(--radius-card); box-shadow: var(--shadow-soft); padding: 20px 24px; }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer; list-style: none; font-weight: 700; letter-spacing: -0.02em; border-radius: var(--radius-base); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq__toggle { display: grid; place-items: center; width: 32px; height: 32px; flex-shrink: 0; border-radius: var(--radius-full); background: var(--surface); transition: transform 300ms ease-out; }
+.faq details[open] .faq__toggle { transform: rotate(180deg); }
+.faq p { margin: 12px 0 0; color: var(--text-secondary); }
+
+/* Guide */
+.guide-hero { padding: 152px 0 0; text-align: center; }
+.guide-hero .headline { font-size: 60px; line-height: 1.02; max-width: 50rem; margin: 0 auto; }
+.crumbs { display: flex; justify-content: center; gap: 8px; margin: 0 0 20px; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--text-secondary); }
+.crumbs a { text-decoration: none; }
+.crumbs a:hover { color: var(--foreground); }
+.stage { max-width: 820px; margin: 64px auto 0; text-align: left; }
+.desk { display: flex; justify-content: center; padding: 6px 16px 40px; border-radius: 0 0 var(--radius-card) var(--radius-card); background: radial-gradient(120% 90% at 85% 0%, #c9dafb 0%, rgba(201,218,251,0) 60%), linear-gradient(160deg, #e3ebfb 0%, #e6e4f4 45%, #d2def5 100%); }
+.desk .nsmenu { position: static; width: 340px; max-width: 100%; }
+.menubar__item { font-variant-numeric: tabular-nums; }
+.stage__note { margin: 14px 0 0; text-align: center; }
+.guide { max-width: 48rem; margin: 0 auto; }
+.guide > * + section { margin-top: 88px; }
+.guide h2 { font-size: 36px; line-height: 40px; font-weight: 800; letter-spacing: -0.04em; }
+.guide .label { display: block; margin-bottom: 10px; color: var(--text-secondary); }
+.guide p { margin: 16px 0 0; font-size: 17px; line-height: 28px; color: var(--text-secondary); }
+.guide p b, .guide li b { color: var(--foreground); font-weight: 700; }
+.guide p a, .item__desc a, .faq p a { text-underline-offset: 3px; color: var(--foreground); }
+.answer { padding: 32px; border-radius: var(--radius-card); background: var(--card); box-shadow: var(--shadow-lift); }
+.answer p { font-size: 19px; line-height: 30px; }
+.answer .label { margin: 0; }
+.answer .label + p { margin-top: 10px; }
+.panel { margin: 28px 0 0; padding: 8px 24px; border-radius: 24px; background: var(--surface); list-style: none; }
+.item { display: flex; align-items: flex-start; gap: 16px; padding: 18px 0; border-top: 1px solid var(--border); }
+.item:first-child { border-top: 0; }
+.item__text { flex: 1; min-width: 0; }
+.item__title { padding-top: 4px; font-weight: 700; letter-spacing: -0.015em; }
+.item__desc { margin: 2px 0 0 !important; font-size: 15px !important; line-height: 23px !important; color: var(--text-secondary); }
+.num { font-size: 14px; font-weight: 800; }
+.compare { width: 100%; margin-top: 28px; border-collapse: collapse; font-size: 15px; line-height: 22px; }
+.compare th, .compare td { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+.compare thead th { font-weight: 800; letter-spacing: -0.02em; }
+.compare tbody th { width: 30%; font-weight: 600; color: var(--text-secondary); }
+.guide-cta { margin-top: 28px; }
+.faq-head { text-align: center; margin: 0 auto 40px; }
+@media (max-width: 767px) {
+  .guide-hero { padding-top: 128px; }
+  .guide-hero .headline { font-size: 38px; line-height: 42px; }
+  .stage { margin-top: 48px; }
+  .menubar { justify-content: center; padding: 0 8px; }
+  .menubar__sys { display: none; }
+  .guide > * + section { margin-top: 64px; }
+  .guide h2 { font-size: 28px; line-height: 32px; }
+  .answer { padding: 24px; }
+  .answer p { font-size: 17px; line-height: 27px; }
+  .panel { padding: 4px 16px; }
+  .compare { font-size: 14px; line-height: 20px; }
+  .compare th, .compare td { padding-right: 10px; }
+}
+
+/* Final CTA + footer */
+.final { text-align: center; }
+.final .btn { margin-top: 32px; }
+.final-icon { display: block; width: 128px; height: 128px; margin: 0 auto 20px; filter: drop-shadow(0 24px 30px rgba(28,53,129,.3)); }
+.w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.w > span { display: inline-block; }
+footer { border-top: 1px solid var(--hairline); padding: 40px 0 56px; }
+.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+.foot nav { display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px; }
+.foot nav a { text-decoration: none; color: var(--text-secondary); transition: color .15s; }
+.foot nav a:hover, .foot nav a[aria-current="page"] { color: var(--foreground); }
+.foot .caption { margin-top: 4px; }
+
+.m-pending [data-reveal] { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn { transition: none; }
+}
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+.card { display: flex; flex-direction: column; align-items: flex-start; padding: 24px; border-radius: var(--radius-tile); background: var(--card); box-shadow: var(--shadow-soft); text-decoration: none; transition: transform .2s var(--ease), box-shadow .2s var(--ease); }
+.card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); }
+.card__t { margin-top: 16px; font-size: 18px; line-height: 24px; font-weight: 800; letter-spacing: -0.03em; }
+.card__d { margin-top: 6px; font-size: 15px; line-height: 22px; color: var(--text-secondary); }
+.rel-h { margin-bottom: 24px; font-size: 28px; line-height: 32px; font-weight: 800; letter-spacing: -0.04em; }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+.shot { max-width: 520px; margin: 14px 0 4px; }
+.shot img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); background: #fff; }
+.shot figcaption { margin-top: 8px; font-size: 13px; line-height: 18px; color: var(--text-secondary); }
+@media (max-width: 767px) { .panel .shot { margin-left: -44px; } }
+</style>
+<!-- Privacy-friendly analytics by Plausible -->
+<script async src="https://plausible.elerion.com/js/pa-HDVtITyB4aJ1muAdIYQ9c.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M12 17V3"/><path d="m6 11 6 6 6-6"/><path d="M19 21H5"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.7 5.1A10.7 10.7 0 0 1 22 12a14 14 0 0 1-1.7 2.6"/><path d="M14.1 14.2a3 3 0 0 1-4.2-4.2"/><path d="M17.5 17.5A10.7 10.7 0 0 1 2 12a14 14 0 0 1 4.5-5.5"/><path d="m2 2 20 20"/></symbol>
+    <symbol id="i-slider" viewBox="0 0 24 24"><path d="M21 4h-7"/><path d="M10 4H3"/><path d="M21 12h-9"/><path d="M8 12H3"/><path d="M21 20h-5"/><path d="M12 20H3"/><path d="M14 2v4"/><path d="M8 10v4"/><path d="M16 18v4"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.86a10 10 0 0 1 14 0"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/></symbol>
+  </defs>
+</svg>
+
+<div class="nav-shell">
+  <header class="nav">
+    <a class="brand" href="../" aria-label="World Time home">
+      <img src="../icon-192.png" width="32" height="32" alt="" style="width:32px;height:32px;margin:-2px">
+      World Time
+    </a>
+    <nav class="nav__links" aria-label="Sections">
+      <a class="btn btn--ghost btn--sm" href="../#features">Features</a>
+      <a class="btn btn--ghost btn--sm" href="../#faq">FAQ</a>
+      <a class="btn btn--ghost btn--sm" href="../blog/">Blog</a>
+      <a class="btn btn--ghost btn--sm" href="../tools/">Tools</a>
+      <a class="btn btn--ghost btn--sm" href="../changelog.html">Changelog</a>
+    </nav>
+    <a class="btn btn--primary btn--sm" href="https://downloads.menubarapps.app/worldtime/WorldTime.zip">Download</a>
+  </header>
+</div>
+
+<main id="top">
+
+  <section class="guide-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="../">World Time</a><span aria-hidden="true">/</span><a href="./">Blog</a></nav>
+      <h1 class="headline">How to show multiple time zones in the Mac menu bar.</h1>
+      <p class="lead">Two free ways to keep an eye on other time zones, and how to set each one up.</p>
+
+      <div class="stage" data-reveal role="region" aria-label="Example: three time zones in the Mac menu bar, with the World Time menu open">
+        <div class="menubar">
+          <span class="menubar__item" data-clock="America/New_York" data-label="🇺🇸">🇺🇸 9:00 AM</span>
+          <span class="menubar__item" data-clock="Europe/London" data-label="🇬🇧">🇬🇧 2:00 PM</span>
+          <span class="menubar__item" data-clock="Asia/Tokyo" data-label="JST">JST 11:00 PM</span>
+          <span class="menubar__item menubar__sys" aria-hidden="true"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-wifi"/></svg></span>
+          <span class="menubar__item menubar__sys" id="sysClock" aria-hidden="true"></span>
+        </div>
+        <div class="desk">
+          <div class="nsmenu">
+            <div class="mi mi--off">World Time</div>
+            <div id="menuRows">
+              <div class="mrow"><span class="mrow__top"><span class="mrow__name">🇺🇸&nbsp; New York</span><span class="mrow__time">9:00 AM</span></span></div>
+              <div class="mrow"><span class="mrow__top"><span class="mrow__name">🇬🇧&nbsp; London</span><span class="mrow__time">2:00 PM</span></span></div>
+              <div class="mrow"><span class="mrow__top"><span class="mrow__name">🇯🇵&nbsp; Tokyo</span><span class="mrow__time">11:00 PM</span></span></div>
+            </div>
+            <div class="msep"></div>
+            <div class="tt">
+              <div class="tt__head"><span>Time travel</span><span class="tt__val" id="ttVal">Now</span></div>
+              <div class="tt__ctl">
+                <div class="tt__track"><span class="tt__ticks" aria-hidden="true"></span><input type="range" id="ttRange" min="-1440" max="1440" step="15" value="0" aria-label="Time travel"></div>
+                <button class="macbtn macbtn--sm" id="ttNow" type="button">Now</button>
+              </div>
+              <div class="tt__scale" aria-hidden="true"><span>−24h</span><span>now</span><span>+24h</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="caption stage__note">Three clocks in the menu bar with World Time. Drag the slider to try it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:80px">
+    <div class="wrap guide">
+
+      <div class="answer" data-reveal>
+        <span class="label">The short answer</span>
+        <p><b>macOS can't show a second time zone in the menu bar by itself.</b> Its menu bar clock only shows your Mac's own time zone. To see other zones there all the time, add a small app such as World Time, which is free. If one click away is close enough, Apple's World Clock widget does the job with nothing to install.</p>
+      </div>
+
+      <section aria-labelledby="compare">
+        <h2 id="compare">Which way suits you?</h2>
+        <table class="compare">
+          <thead><tr><td></td><th scope="col">World Time</th><th scope="col">Apple's widget</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Where it shows</th><td>In the menu bar, always visible</td><td>In Notification Center or on the desktop</td></tr>
+            <tr><th scope="row">Good for</th><td>Zones you check all day</td><td>Zones you check now and then</td></tr>
+            <tr><th scope="row">Planning ahead</th><td>Slide up to 24 hours earlier or later</td><td>Shows the current time</td></tr>
+            <tr><th scope="row">Limit</th><td>Three clocks</td><td>Not in the menu bar itself</td></tr>
+            <tr><th scope="row">You need</th><td>A free download, macOS 14 or later</td><td>Nothing extra</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section aria-labelledby="menu-bar">
+        <span class="label">Option 1</span>
+        <h2 id="menu-bar">Put the clocks in the menu bar</h2>
+        <p>World Time gives each time zone its own menu bar item. It takes about a minute to set up.</p>
+        <ol class="panel">
+          <li class="item"><span class="b__dot tone--sky num">1</span><div class="item__text"><div class="item__title">Install World Time</div><p class="item__desc"><a href="https://downloads.menubarapps.app/worldtime/WorldTime.zip">Download it</a>, unzip it, move it to your Applications folder and open it. You start with two clocks: UTC, plus New York (or London if your Mac is in the US).</p></div></li>
+          <li class="item"><span class="b__dot tone--sky num">2</span><div class="item__text"><div class="item__title">Pick your time zones</div><p class="item__desc">Click either clock, choose <b>Settings…</b> and then <b>Change…</b> next to the clock you want. Search by city, country or abbreviation. <b>Add Clock</b> gives you a third.</p><figure class="shot"><img src="images/world-time-clock.webp" width="1006" height="420" alt="World Time settings for a New York clock, with a Change button, a Show in menu bar switch and label choices" loading="lazy" decoding="async"><figcaption>Each clock has its own settings and a preview.</figcaption></figure></div></li>
+          <li class="item"><span class="b__dot tone--sky num">3</span><div class="item__text"><div class="item__title">Choose how each one looks</div><p class="item__desc"><b>Flag</b> shows 🇯🇵 and <b>Time zone</b> shows JST. You can also show <b>Both</b>, or <b>Time only</b>.</p><figure class="shot"><img src="images/world-time-label.webp" width="1006" height="384" alt="World Time settings for a Tokyo clock using the Time zone label, previewed as JST 21:57" loading="lazy" decoding="async"><figcaption>Tokyo with the <b>Time zone</b> label.</figcaption></figure></div></li>
+          <li class="item"><span class="b__dot tone--sky num">4</span><div class="item__text"><div class="item__title">Put them in order</div><p class="item__desc">Hold <b>⌘</b> and drag a clock along the menu bar.</p></div></li>
+          <li class="item"><span class="b__dot tone--sky num">5</span><div class="item__text"><div class="item__title">Keep them there after a restart</div><p class="item__desc">In Settings, turn on <b>Launch at login</b>.</p></div></li>
+        </ol>
+        <p>Click any clock to see every zone's date and how far it is from your own time. Drag the <b>Time travel</b> slider to find a time that works for a call, then click a row to copy it.</p>
+        <a class="btn btn--primary btn--lg guide-cta" href="https://downloads.menubarapps.app/worldtime/WorldTime.zip"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow"/></svg>Download World Time</a>
+      </section>
+
+      <section aria-labelledby="built-in">
+        <span class="label">Option 2</span>
+        <h2 id="built-in">Use Apple's World Clock widget</h2>
+        <p>The widget opens from the menu bar clock, so other time zones are one click away.</p>
+        <ol class="panel">
+          <li class="item"><span class="b__dot tone--violet num">1</span><div class="item__text"><div class="item__title">Open Notification Center</div><p class="item__desc">Click the date and time in the menu bar, then click <b>Edit Widgets</b> at the bottom.</p></div></li>
+          <li class="item"><span class="b__dot tone--violet num">2</span><div class="item__text"><div class="item__title">Add a World Clock widget</div><p class="item__desc">Find <b>Clock</b> in the widget gallery, click a World Clock widget to add it, then click <b>Done</b>.</p></div></li>
+          <li class="item"><span class="b__dot tone--violet num">3</span><div class="item__text"><div class="item__title">Choose the cities</div><p class="item__desc">Control-click the widget and choose <b>Edit “Clock”</b>. Click a city name to change it, then click <b>Done</b>.</p></div></li>
+        </ol>
+        <p>On macOS 14 or later you can put the same widget on the desktop: Control-click the wallpaper and choose <b>Edit Widgets</b>. It stays behind your open windows, though.</p>
+        <p>The <b>Clock</b> app also has a <b>World Clock</b> tab, where the Add button in the top-right corner adds a city.</p>
+        <figure class="shot"><img src="images/clock-app.webp" width="1432" height="312" alt="The top of the Clock app on a Mac, with the World Clock tab selected and the Add button in the top-right corner" loading="lazy" decoding="async"><figcaption>The World Clock tab, with the Add button on the right.</figcaption></figure>
+      </section>
+
+      <section aria-labelledby="room">
+        <h2 id="room">Running out of menu bar?</h2>
+        <p>Extra clocks take up space, especially on a MacBook with a notch. A few ways to keep them small:</p>
+        <ul class="panel">
+          <li class="item"><span class="b__dot tone--teal"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-tag"/></svg></span><div class="item__text"><div class="item__title">Use a flag or a short name, not both</div><p class="item__desc">World Time also takes your own label, up to five characters.</p></div></li>
+          <li class="item"><span class="b__dot tone--teal"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-clock"/></svg></span><div class="item__text"><div class="item__title">Switch to 24-hour time</div><p class="item__desc">14:00 is shorter than 2:00 PM. World Time has its own <b>Time format</b> setting, so your Mac's clock can stay as it is.</p></div></li>
+          <li class="item"><span class="b__dot tone--teal"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-eye-off"/></svg></span><div class="item__text"><div class="item__title">Hide the zones you rarely need</div><p class="item__desc">Turn off <b>Show in menu bar</b> for a clock and it stays in the dropdown list.</p></div></li>
+          <li class="item"><span class="b__dot tone--teal"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-slider"/></svg></span><div class="item__text"><div class="item__title">Trim Apple's clock</div><p class="item__desc">Open <b>Clock Options</b> in System Settings to hide the date and day of the week.</p><figure class="shot"><img src="images/clock-options.webp" width="924" height="226" alt="Clock Options in System Settings, with switches for Show date and Show the day of the week" loading="lazy" decoding="async"><figcaption>Clock Options on macOS 26, under <b>Menu Bar</b> in System Settings.</figcaption></figure></div></li>
+        </ul>
+      </section>
+
+    </div>
+  </section>
+
+  <section class="section" id="faq" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="headline faq-head">Questions? Answers.</h2>
+      <div class="faq" data-reveal>
+        <details>
+          <summary>Can macOS show two clocks in the menu bar without an app?<span class="faq__toggle"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chev"/></svg></span></summary>
+          <p>No. Clock Options in System Settings covers the date, a digital or analog style, seconds and spoken time, but not a second time zone. Apple's world clocks live in the Clock app and its widgets.</p>
+        </details>
+        <details>
+          <summary>What if I need more than three time zones?<span class="faq__toggle"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chev"/></svg></span></summary>
+          <p>World Time stops at three. For more in the menu bar itself, look at <a href="https://sindresorhus.com/zone-bar">Zone Bar</a>, which lists up to ten.</p>
+        </details>
+        <details>
+          <summary>How do I add a UTC clock to the menu bar?<span class="faq__toggle"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chev"/></svg></span></summary>
+          <p>World Time shows UTC when you first open it. If you've changed it, search for UTC under Change… in Settings.</p>
+        </details>
+        <details>
+          <summary>Do the clocks adjust for daylight saving time?<span class="faq__toggle"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chev"/></svg></span></summary>
+          <p>Yes. World Time uses your Mac's time zone database, so each clock changes on its own zone's date. Short names follow too: CET becomes CEST in summer.</p>
+        </details>
+        <details>
+          <summary>Will this change my Mac's own time zone?<span class="faq__toggle"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chev"/></svg></span></summary>
+          <p>No. Both options only display other zones. Your Mac's clock, calendar and files keep using your own time zone.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="rel-h">Keep going</h2>
+      <div class="cards">
+        <a class="card" href="../blog/best-time-zone-apps-mac.html"><span class="b__dot tone--violet"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-globe"/></svg></span><span class="card__t">Best time zone apps for Mac</span><span class="card__d">World Time, Clocker, Zone Bar and Dato compared.</span></a>
+        <a class="card" href="../blog/world-clock-widget-mac.html"><span class="b__dot tone--teal"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-list"/></svg></span><span class="card__t">World clock widget on Mac</span><span class="card__d">Add it, change the cities and fix it when it goes missing.</span></a>
+        <a class="card" href="../tools/meeting-time-planner.html"><span class="b__dot tone--sky"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-slider"/></svg></span><span class="card__t">Meeting time planner</span><span class="card__d">Find an hour that works in every city.</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section final" id="download" style="padding-top:0">
+    <div class="wrap" data-reveal>
+      <img class="final-icon" src="../icon-512.png" width="128" height="128" alt="World Time app icon" loading="lazy" decoding="async">
+      <h2 class="headline">Your time zones, one glance up.</h2>
+      <p class="lead">World Time is free, with no account.</p>
+      <a class="btn btn--primary btn--lg" href="https://downloads.menubarapps.app/worldtime/WorldTime.zip"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow"/></svg>Download for macOS</a>
+      <p class="caption" style="margin-top:14px">Free · requires macOS 14 Sonoma or later</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="../"><img src="../icon-192.png" width="32" height="32" alt="" loading="lazy" decoding="async" style="width:32px;height:32px;margin:-2px">World Time</a>
+      <p class="caption">Made for macOS · Free, with no account</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../#try">Try it</a>
+      <a href="../#features">Features</a>
+      <a href="../#free">Free</a>
+      <a href="../#faq">FAQ</a>
+      <a href="../changelog.html">Changelog</a>
+      <a href="../blog/">Blog</a>
+      <a href="../tools/">Tools</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+// The live menu bar example: real times for three zones, plus the visitor's own, and the time-travel slider.
+(function () {
+  var LOCAL = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+  var ZONES = [
+    { id: 'America/New_York', name: '🇺🇸\u00a0 New York', abbr: function () { return 'ET'; } },
+    { id: 'Europe/London', name: '🇬🇧\u00a0 London', abbr: function (d) { return offset('Europe/London', d) ? 'BST' : 'GMT'; } },
+    { id: 'Asia/Tokyo', name: '🇯🇵\u00a0 Tokyo', abbr: function () { return 'JST'; } }
+  ];
+  var shift = 0, $ = function (id) { return document.getElementById(id); };
+  function fmt(d, id, o) { o.timeZone = id; return new Intl.DateTimeFormat('en-US', o).format(d); }
+  function time(d, id) { return fmt(d, id, { hour: 'numeric', minute: '2-digit' }); }
+  // The zone's wall-clock time as a UTC timestamp, to the minute.
+  function wall(id, d) {
+    var p = {};
+    new Intl.DateTimeFormat('en-US', { timeZone: id, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' })
+      .formatToParts(d).forEach(function (x) { p[x.type] = +x.value; });
+    return Date.UTC(p.year, p.month - 1, p.day, p.hour % 24, p.minute);
+  }
+  function offset(id, d) { return Math.round((wall(id, d) - Math.floor(d / 6e4) * 6e4) / 6e4); }
+  function span(min) {
+    var h = Math.floor(Math.abs(min) / 60), m = Math.abs(min) % 60;
+    return (min < 0 ? '−' : '+') + h + (m ? ':' + String(m).padStart(2, '0') : '') + 'h';
+  }
+  function detail(z, d) {
+    var diff = offset(z.id, d) - offset(LOCAL, d);
+    var days = Math.floor(wall(z.id, d) / 864e5) - Math.floor(wall(LOCAL, d) / 864e5);
+    return z.abbr(d) + ' · ' + fmt(d, z.id, { weekday: 'short', month: 'short', day: 'numeric' }) + ' · ' + (diff ? span(diff) : 'same time') + (days > 0 ? ' · tomorrow' : days < 0 ? ' · yesterday' : '');
+  }
+  function row(name, t, sub) {
+    var el = document.createElement('div');
+    el.className = 'mrow';
+    el.innerHTML = '<span class="mrow__top"><span class="mrow__name"></span><span class="mrow__time"></span></span><span class="mrow__detail"></span>';
+    el.querySelector('.mrow__name').textContent = name;
+    el.querySelector('.mrow__time').textContent = t;
+    el.querySelector('.mrow__detail').textContent = sub;
+    return el;
+  }
+  function render() {
+    var now = new Date(), d = new Date(+now + shift * 6e4);
+    document.querySelectorAll('[data-clock]').forEach(function (el) { el.textContent = el.dataset.label + ' ' + time(now, el.dataset.clock); });
+    $('sysClock').textContent = fmt(now, LOCAL, { weekday: 'short', month: 'short', day: 'numeric' }).replace(',', '') + '\u2002' + time(now, LOCAL);
+    var rows = ZONES.map(function (z) { return row(z.name, time(d, z.id), detail(z, d)); });
+    if (!ZONES.some(function (z) { return z.id === LOCAL; })) {
+      rows.unshift(row('Local · ' + LOCAL.split('/').pop().replace(/_/g, ' '), time(d, LOCAL), fmt(d, LOCAL, { weekday: 'short', month: 'short', day: 'numeric' })));
+    }
+    $('menuRows').replaceChildren.apply($('menuRows'), rows);
+    var h = Math.floor(Math.abs(shift) / 60), m = Math.abs(shift) % 60;
+    $('ttVal').textContent = !shift ? 'Now' : (shift < 0 ? '−' : '+') + [h ? h + 'h' : '', m ? m + 'm' : ''].filter(Boolean).join(' ');
+    $('ttRange').style.setProperty('--p', (shift + 1440) / 28.8 + '%');
+  }
+  $('ttRange').addEventListener('input', function () { shift = +this.value; render(); });
+  $('ttNow').addEventListener('click', function () { shift = 0; $('ttRange').value = 0; render(); });
+  $('ttRange').value = 0;
+  render();
+  (function tick() { setTimeout(function () { render(); tick(); }, 60050 - Date.now() % 60000); })();
+})();
+</script>
+
+<script type="module">
+// Flag emoji for systems without them (Windows): a small flags-only font, loaded only when needed.
+import('https://cdn.jsdelivr.net/npm/country-flag-emoji-polyfill@0.1.8/+esm').then(m => m.polyfillCountryFlagEmojis()).catch(() => {});
+
+import { animate, inView, stagger } from 'https://cdn.jsdelivr.net/npm/motion@11.11.13/+esm';
+
+const root = document.documentElement;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const out = [0.22, 1, 0.36, 1];
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+if (reduce) {
+  root.classList.remove('m-pending');
+} else {
+  $$('[data-reveal]').forEach(el => animate(el, { opacity: 0, y: 40 }, { duration: 0 }));
+  // Headlines: words rise out of a mask
+  const heads = $$('main .headline').filter(h => !h.children.length);
+  heads.forEach(h => {
+    h.setAttribute('aria-label', h.textContent);
+    h.innerHTML = h.textContent.trim().split(/\s+/).map(w => '<span class="w" aria-hidden="true"><span>' + w + '</span></span>').join(' ');
+    animate($$('.w > span', h), { y: '110%' }, { duration: 0 });
+  });
+  const items = $$('.panel');
+  items.forEach(r => animate($$('.item', r), { opacity: 0, x: -14 }, { duration: 0 }));
+  root.classList.remove('m-pending');
+
+  inView('[data-reveal]', ({ target }) => { animate(target, { opacity: 1, y: 0 }, { duration: 0.6, ease: out }); }, { amount: 0.1 });
+  heads.forEach(h => inView(h, () => {
+    animate($$('.w > span', h), { y: '0%' }, { duration: 0.55, delay: stagger(0.04, { startDelay: 0.05 }), ease: out });
+  }, { amount: 0.6 }));
+  items.forEach(r => inView(r, () => {
+    animate($$('.item', r), { opacity: 1, x: 0 }, { duration: 0.4, delay: stagger(0.04, { startDelay: 0.15 }), ease: out });
+  }, { amount: 0.1 }));
+
+}
+</script>
+</body>
+</html>
