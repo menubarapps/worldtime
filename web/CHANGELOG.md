@@ -12,6 +12,29 @@ The newest release gets the "Latest" badge.
 - A group whose name contains "Fix" gets a Fixed badge, "Changed" or "Improved" an Improved badge,
   anything else a New badge.
 
+## 1.1.0 — 2026-12-29
+
+label: Time travel
+tone: teal
+icon: slider
+title: Pick a time, keep it, share it.
+summary: Pin the time you picked with the slider, and copy it for every zone in one click.
+
+### New
+
+- {lock} **Pin a time.** Pin keeps the time you picked when the menu closes. Unpin or Now lets it go.
+- {copy} **Copy Times.** One button copies every zone on one line, with the day for each: `Fri 9 AM Los Angeles · Sat 2 AM Tokyo`.
+- {globe} **Share World Time….** A window for sharing the app on social networks, by message or email. It replaces Copy Download Link to Share, and still has a button to copy the link.
+
+### Improved
+
+- {slider} **Quarter hours.** The Time travel slider now lands on times like 9:00 and 9:15, whatever the time is now.
+- {list} **What's New in About.** Settings › About lists what changed in the version you have.
+
+### Fixed
+
+- {clock} **Copying a row.** Clicking a row after moving the slider copied the current time. It now copies the time shown.
+
 ## 1.0.1 — 2026-12-19
 
 label: Sharing

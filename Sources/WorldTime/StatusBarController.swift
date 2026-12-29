@@ -10,12 +10,18 @@ final class StatusBarController: NSObject, NSMenuDelegate {
     private var statusItems: [NSStatusItem] = []
     private var timer: Timer?
     private var shareWindow: ShareWindowController?
-    /// Time travel: minutes added to "now" in the open menu. Back to zero when the menu closes.
+    /// Time travel: the slider's position in minutes, and the moment it picked (nil means now).
     private var shift = 0
+    private var travelDate: Date?
+    /// Keeps the picked moment when the menu closes. Without a pin, the next menu starts at now again.
+    private var isPinned = false
     private var openMenu: NSMenu?
     private var rows: [(item: NSMenuItem, zone: TimeZone, clock: Clock?)] = []
     private weak var shiftLabel: NSTextField?
     private weak var slider: NSSlider?
+    private weak var pinButton: NSButton?
+    private weak var copyButton: NSButton?
+    private var copiedTimer: Timer?
     /// Where the times line up on the right: just past the widest row, so the menu is no wider than it needs.
     private var tabStop: CGFloat = 200
     private let nameFont = NSFont.systemFont(ofSize: 13, weight: .medium)
@@ -118,7 +124,7 @@ final class StatusBarController: NSObject, NSMenuDelegate {
     // MARK: Menu
 
     func menuNeedsUpdate(_ menu: NSMenu) {
-        shift = 0
+        restorePin()
         menu.removeAllItems()
         rows = []
 
@@ -162,10 +168,9 @@ final class StatusBarController: NSObject, NSMenuDelegate {
 
     func menuWillOpen(_ menu: NSMenu) { openMenu = menu }
 
-    func menuDidClose(_ menu: NSMenu) {
-        openMenu = nil
-        shift = 0
-    }
+    /// Leaves the picked moment alone: a clicked row's action may run after this, and it copies that moment.
+    /// The next menu resets it.
+    func menuDidClose(_ menu: NSMenu) { openMenu = nil }
 
     private func command(_ title: String, _ action: Selector, key: String = "", target: AnyObject? = nil) -> NSMenuItem {
         let item = NSMenuItem(title: title, action: action, keyEquivalent: key)
@@ -173,7 +178,7 @@ final class StatusBarController: NSObject, NSMenuDelegate {
         return item
     }
 
-    private var shownDate: Date { Date().addingTimeInterval(TimeInterval(shift * 60)) }
+    private var shownDate: Date { travelDate ?? Date() }
 
     private func refreshRows() {
         guard !rows.isEmpty else { return }
@@ -181,7 +186,18 @@ final class StatusBarController: NSObject, NSMenuDelegate {
         for row in rows {
             row.item.attributedTitle = rowTitle(zone: row.zone, clock: row.clock, at: date)
         }
-        shiftLabel?.stringValue = ClockFormat.shift(minutes: shift)
+        // Dragging a pinned slider across "now" doesn't unpin it; stopping there does, once the menu closes.
+        let isPinned = isPinned && travelDate != nil
+        let distance = travelDate.map { ClockFormat.shift(minutes: TimeTravel.distance(to: $0, from: Date())) } ?? "Now"
+        shiftLabel?.stringValue = isPinned ? "Pinned · \(distance)" : distance
+        shiftLabel?.textColor = isPinned ? .controlAccentColor : .labelColor
+        pinButton?.title = isPinned ? "Unpin" : "Pin"
+        pinButton?.isEnabled = travelDate != nil
+        pinButton?.toolTip = isPinned ? "Go back to the current time when the menu closes" : "Keep this time when the menu closes"
+    }
+
+    private func rowCity(zone: TimeZone, clock: Clock?) -> String {
+        clock?.displayName ?? Zones.city(zone.identifier)
     }
 
     private func rowName(zone: TimeZone, clock: Clock?) -> String {
@@ -242,37 +258,41 @@ final class StatusBarController: NSObject, NSMenuDelegate {
     /// Sized small and stretched by the menu to its width (autoresizing), so it never widens the menu.
     private func makeTimeTravelView() -> NSView {
         let w: CGFloat = 200
-        let view = LayoutView(frame: NSRect(x: 0, y: 0, width: w, height: 64))
+        let view = LayoutView(frame: NSRect(x: 0, y: 0, width: w, height: 92))
         view.autoresizingMask = [.width]
-        let help = "Drag to see all your time zones up to 24 hours earlier or later. Click a time to copy it."
+        let help = "Drag to see all your time zones up to 24 hours earlier or later. Click a time to copy it, or Copy Times for all of them."
 
         let title = NSTextField(labelWithString: "Time travel")
         title.font = .systemFont(ofSize: 11, weight: .medium)
         title.textColor = .secondaryLabelColor
-        title.frame = NSRect(x: 14, y: 44, width: 90, height: 14)
+        title.frame = NSRect(x: 14, y: 72, width: 70, height: 14)
         title.autoresizingMask = [.maxXMargin]
         title.toolTip = help
 
         let value = NSTextField(labelWithString: "Now")
         value.font = .monospacedDigitSystemFont(ofSize: 11, weight: .semibold)
         value.alignment = .right
-        value.frame = NSRect(x: w - 14 - 90, y: 44, width: 90, height: 14)
+        value.frame = NSRect(x: w - 14 - 120, y: 72, width: 120, height: 14)
         value.autoresizingMask = [.minXMargin]
 
-        let reset = NSButton(title: "Now", target: self, action: #selector(resetShift))
-        reset.bezelStyle = .rounded
-        reset.controlSize = .small
-        reset.font = .systemFont(ofSize: 11)
-        reset.frame = NSRect(x: w - 12 - 50, y: 18, width: 50, height: 22)
+        func button(_ title: String, _ action: Selector) -> NSButton {
+            let button = NSButton(title: title, target: self, action: action)
+            button.bezelStyle = .rounded
+            button.controlSize = .small
+            button.font = .systemFont(ofSize: 11)
+            return button
+        }
+        let reset = button("Now", #selector(resetShift))
+        reset.frame = NSRect(x: w - 12 - 60, y: 46, width: 60, height: 22)
         reset.autoresizingMask = [.minXMargin]
         reset.toolTip = "Back to the current time"
 
         // ±24 hours in 15-minute steps; a tick every 6 hours.
-        let slider = NSSlider(value: 0, minValue: -24 * 60, maxValue: 24 * 60, target: self, action: #selector(sliderMoved(_:)))
+        let slider = NSSlider(value: Double(shift), minValue: Double(-TimeTravel.range), maxValue: Double(TimeTravel.range), target: self, action: #selector(sliderMoved(_:)))
         slider.isContinuous = true
         slider.numberOfTickMarks = 9
         slider.controlSize = .small
-        slider.frame = NSRect(x: 12, y: 18, width: reset.frame.minX - 8 - 12, height: 22)
+        slider.frame = NSRect(x: 12, y: 46, width: reset.frame.minX - 8 - 12, height: 22)
         slider.autoresizingMask = [.width]
         slider.toolTip = help
 
@@ -282,7 +302,7 @@ final class StatusBarController: NSObject, NSMenuDelegate {
             label.font = .monospacedDigitSystemFont(ofSize: 9, weight: .regular)
             label.textColor = .tertiaryLabelColor
             label.alignment = alignment
-            label.frame = NSRect(x: x, y: 4, width: 40, height: 12)
+            label.frame = NSRect(x: x, y: 32, width: 40, height: 12)
             label.autoresizingMask = mask
             return label
         }
@@ -295,23 +315,53 @@ final class StatusBarController: NSObject, NSMenuDelegate {
         }
         let right = scale("+24h", .right, x: slider.frame.maxX - 42, [.minXMargin])
 
-        [title, value, slider, reset, left, middle, right].forEach(view.addSubview)
+        let copy = button("Copy Times", #selector(copyAllTimes))
+        copy.frame = NSRect(x: 12, y: 4, width: slider.frame.width, height: 22)
+        copy.autoresizingMask = [.width]
+        copy.toolTip = "Copy every time above on one line, with its day and city"
+
+        let pin = button("Pin", #selector(togglePin))
+        pin.frame = NSRect(x: reset.frame.minX, y: 4, width: 60, height: 22)
+        pin.autoresizingMask = [.minXMargin]
+
+        [title, value, slider, reset, left, middle, right, copy, pin].forEach(view.addSubview)
         shiftLabel = value
+        pinButton = pin
+        copyButton = copy
         self.slider = slider
         return view
     }
 
     @objc private func sliderMoved(_ sender: NSSlider) {
-        let minutes = Int((sender.doubleValue / 15).rounded()) * 15
+        let minutes = Int((sender.doubleValue / Double(TimeTravel.step)).rounded()) * TimeTravel.step
         guard minutes != shift else { return }
         shift = minutes
+        // Fixed when picked, so it doesn't move on with the clock while the menu is open.
+        travelDate = minutes == 0 ? nil : TimeTravel.date(minutes: minutes, from: Date())
         refreshRows()
     }
 
     @objc private func resetShift() {
-        shift = 0
+        clearTravel()
         slider?.doubleValue = 0
         refreshRows()
+    }
+
+    @objc private func togglePin() {
+        isPinned = !isPinned && travelDate != nil
+        refreshRows()
+    }
+
+    private func clearTravel() {
+        shift = 0
+        travelDate = nil
+        isPinned = false
+    }
+
+    /// A new menu starts at now, or at the pinned moment until that's too far off for the slider.
+    private func restorePin() {
+        guard isPinned, let date = travelDate, let minutes = TimeTravel.minutes(to: date, from: Date()) else { return clearTravel() }
+        shift = minutes
     }
 
     // MARK: Actions
@@ -322,8 +372,25 @@ final class StatusBarController: NSObject, NSMenuDelegate {
         let date = shownDate
         let id = row.clock?.timeZoneID ?? row.zone.identifier
         let abbr = row.clock?.abbreviation(at: date) ?? Zones.abbreviation(id, at: date)
-        let name = row.clock?.displayName ?? Zones.city(id)
+        let name = rowCity(zone: row.zone, clock: row.clock)
         let text = "\(ClockFormat.time(date, in: row.zone, format: settings.timeFormat)) \(abbr) (\(name)), \(ClockFormat.day(date, in: row.zone))"
+        copyToPasteboard(text)
+    }
+
+    /// Copies every row on one line, e.g. "Fri 9 AM Los Angeles · Sat 2 AM Tokyo". The menu stays open.
+    @objc private func copyAllTimes() {
+        let places = rows.map { (name: rowCity(zone: $0.zone, clock: $0.clock), zone: $0.zone) }
+        copyToPasteboard(ClockFormat.shortList(shownDate, places: places, format: settings.timeFormat))
+        copyButton?.title = "Copied"
+        copiedTimer?.invalidate()
+        let timer = Timer(timeInterval: 1.4, repeats: false) { [weak self] _ in
+            MainActor.assumeIsolated { self?.copyButton?.title = "Copy Times" }
+        }
+        RunLoop.main.add(timer, forMode: .common)
+        copiedTimer = timer
+    }
+
+    private func copyToPasteboard(_ text: String) {
         NSPasteboard.general.clearContents()
         NSPasteboard.general.setString(text, forType: .string)
     }

@@ -60,3 +60,37 @@ let summer = Date(timeIntervalSince1970: 1_784_116_800)
     let again = try JSONDecoder().decode(Clock.self, from: JSONEncoder().encode(hidden))
     #expect(again.showsInMenuBar == false)
 }
+
+@Test func shortList() {
+    let en = Locale(identifier: "en_US")
+    let la = ("Los Angeles", TimeZone(identifier: "America/Los_Angeles")!)
+    let tokyo = ("Tokyo", TimeZone(identifier: "Asia/Tokyo")!)
+    let mumbai = ("Mumbai", TimeZone(identifier: "Asia/Kolkata")!)
+    // Friday 16 January 2026, 17:00 UTC.
+    let friday = winter.addingTimeInterval(29 * 3600)
+    #expect(ClockFormat.shortList(friday, places: [la, tokyo], format: .twelveHour, locale: en) == "Fri 9 AM Los Angeles · Sat 2 AM Tokyo")
+    #expect(ClockFormat.shortList(friday, places: [la, tokyo], format: .system, locale: en) == "Fri 9 AM Los Angeles · Sat 2 AM Tokyo")
+    #expect(ClockFormat.shortList(friday, places: [la, mumbai], format: .twelveHour, locale: en) == "Fri 9 AM Los Angeles · Fri 10:30 PM Mumbai")
+    #expect(ClockFormat.shortList(friday, places: [la, tokyo], format: .twentyFourHour, locale: en) == "Fri 09:00 Los Angeles · Sat 02:00 Tokyo")
+    #expect(ClockFormat.shortList(friday, places: [la], format: .system, locale: Locale(identifier: "en_GB")) == "Fri 09:00 Los Angeles")
+}
+
+@Test func timeTravelLandsOnQuarterHours() {
+    let now = winter.addingTimeInterval(7 * 60 + 20) // 12:07:20
+    func at(_ minutes: Int) -> TimeInterval { TimeTravel.date(minutes: minutes, from: now).timeIntervalSince(winter) / 60 }
+    #expect(TimeTravel.date(minutes: 0, from: now) == now)
+    #expect([at(-30), at(-15), at(15), at(30)] == [-15, 0, 15, 30])
+    #expect(TimeTravel.date(minutes: 60, from: winter) == winter.addingTimeInterval(3600))
+    #expect(TimeTravel.distance(to: winter.addingTimeInterval(3600), from: now) == 53)
+    #expect(TimeTravel.distance(to: winter, from: now) == -7)
+}
+
+@Test func timeTravelFindsAPinnedMoment() {
+    let now = winter.addingTimeInterval(7 * 60 + 20)
+    for minutes in stride(from: -TimeTravel.range, through: TimeTravel.range, by: TimeTravel.step) where minutes != 0 {
+        #expect(TimeTravel.minutes(to: TimeTravel.date(minutes: minutes, from: now), from: now) == minutes)
+    }
+    let pinned = TimeTravel.date(minutes: 60, from: now)
+    #expect(TimeTravel.minutes(to: pinned, from: now.addingTimeInterval(2 * 3600)) == -75)
+    #expect(TimeTravel.minutes(to: pinned, from: now.addingTimeInterval(26 * 3600)) == nil)
+}

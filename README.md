@@ -16,7 +16,8 @@ A free macOS menu bar app that shows up to three time zones right in your menu b
 - **Flag or time zone label** for each clock: a flag (🇺🇸 10:42), a short time zone name (PT, ET, CET, GMT, JST, UTC…), both, or the time alone. Short names follow daylight saving time (CET becomes CEST), and you can type your own label of up to five characters.
 - **Hide a clock from the menu bar** and keep it in the dropdown list only.
 - **All your zones at a glance:** click any clock for a list with each zone's date, its offset from your time, and "tomorrow" or "yesterday" when the day differs. Your local time is listed too.
-- **Time travel:** drag the slider to see every zone up to 24 hours earlier or later, in 15-minute steps. Handy for picking a meeting time.
+- **Time travel:** drag the slider to see every zone up to 24 hours earlier or later, in 15-minute steps. Handy for picking a meeting time. **Pin** keeps the time you picked when the menu closes.
+- **Copy all times:** one button next to the slider copies every zone on one line, with the day for each: `Fri 9 AM Los Angeles · Sat 2 AM Tokyo`.
 - **Copy a time:** click a row to copy it, for example `4:00 PM CET (Bratislava), Thu, 19 Dec`.
 - **Find any zone** by city, country, zone name or abbreviation.
 - 12-hour, 24-hour or system time format, launch at login, and automatic updates.

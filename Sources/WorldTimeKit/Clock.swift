@@ -96,6 +96,36 @@ public enum ClockFormat {
         return f.string(from: date)
     }
 
+    /// A time with its weekday and city, short enough for a chat message: "Fri 9 AM Los Angeles".
+    /// 12-hour times drop ":00"; 24-hour times keep it ("Fri 09:00 Los Angeles").
+    public static func short(_ date: Date, in zone: TimeZone, name: String, format: TimeFormat, locale: Locale = .current) -> String {
+        let f = DateFormatter()
+        f.locale = locale
+        f.timeZone = zone
+        f.setLocalizedDateFormatFromTemplate("EEE")
+        let weekday = f.string(from: date)
+        let twelveHour: Bool
+        switch format {
+        case .system: twelveHour = DateFormatter.dateFormat(fromTemplate: "j", options: 0, locale: locale)?.contains("a") ?? false
+        case .twelveHour: twelveHour = true
+        case .twentyFourHour: twelveHour = false
+        }
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = zone
+        var clockTime = time(date, in: zone, format: format, locale: locale)
+        if twelveHour, cal.component(.minute, from: date) == 0 {
+            f.setLocalizedDateFormatFromTemplate("ha")
+            clockTime = f.string(from: date)
+        }
+        // macOS puts a narrow no-break space before AM and PM; a plain one pastes cleanly everywhere.
+        return "\(weekday) \(clockTime) \(name)".replacingOccurrences(of: "\u{202F}", with: " ")
+    }
+
+    /// Several places at one moment, on one line: "Fri 9 AM Los Angeles · Sat 2 AM Tokyo".
+    public static func shortList(_ date: Date, places: [(name: String, zone: TimeZone)], format: TimeFormat, locale: Locale = .current) -> String {
+        places.map { short(date, in: $0.zone, name: $0.name, format: format, locale: locale) }.joined(separator: " · ")
+    }
+
     /// Calendar days between the local date and the date in `zone`: −1, 0 or +1.
     public static func dayDifference(_ date: Date, in zone: TimeZone, from local: TimeZone = .current) -> Int {
         var cal = Calendar(identifier: .gregorian)
@@ -127,5 +157,36 @@ public enum ClockFormat {
         case (_, 0): return "\(sign)\(h)h"
         default: return "\(sign)\(h)h \(m)m"
         }
+    }
+}
+
+/// Where the time-travel slider lands. Its steps fall on quarter hours (9:00, 9:15…) whatever the time is now,
+/// so a meeting at 9 can be picked at 10:07.
+public enum TimeTravel {
+    /// The slider reaches this many minutes either way, in steps of `step`.
+    public static let range = 24 * 60
+    public static let step = 15
+
+    /// The moment for a slider position in minutes. Zero is `now` itself. Going ahead counts from the quarter hour
+    /// before now and going back from the one after, so no quarter hour is skipped.
+    public static func date(minutes: Int, from now: Date) -> Date {
+        minutes == 0 ? now : base(ahead: minutes > 0, now).addingTimeInterval(TimeInterval(minutes * 60))
+    }
+
+    /// The slider position for a moment picked earlier, or nil once it's out of the slider's range.
+    public static func minutes(to date: Date, from now: Date) -> Int? {
+        let minutes = Int((date.timeIntervalSince(base(ahead: date > now, now)) / 60).rounded())
+        return abs(minutes) <= range ? minutes : nil
+    }
+
+    /// Whole minutes between the minute `now` is in and `date`, for the label.
+    public static func distance(to date: Date, from now: Date) -> Int {
+        let minute = (now.timeIntervalSinceReferenceDate / 60).rounded(.down) * 60
+        return Int(((date.timeIntervalSinceReferenceDate - minute) / 60).rounded(.down))
+    }
+
+    private static func base(ahead: Bool, _ now: Date) -> Date {
+        let quarter = TimeInterval(step * 60)
+        return Date(timeIntervalSinceReferenceDate: (now.timeIntervalSinceReferenceDate / quarter).rounded(ahead ? .down : .up) * quarter)
     }
 }
